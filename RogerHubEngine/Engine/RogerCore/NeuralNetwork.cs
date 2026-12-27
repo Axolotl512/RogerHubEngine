@@ -18,13 +18,13 @@ namespace RogerHubEngine.Engine.RogerCore
     /// <summary>
     /// Main Neural Network class
     /// </summary>
-    //[MemoryPackable] --------------------------------------------------------<<<< SEED: Конструктор ругается на класс Parameters, исправь пж я хз как
-    public partial class NeuralNetwork(Parameters param) : IDisposable, ICloneable
+    [MemoryPackable]
+    public partial class NeuralNetwork(Parameters parameters) : IDisposable, ICloneable
     {
         /// <summary>
         /// Neural Network Parameters
         /// </summary>
-        public Parameters Parameters { get; init; } = param;
+        public Parameters Parameters { get; init; } = parameters;
 
         /// <summary>
         /// Flag indicating whether Roger has been created
