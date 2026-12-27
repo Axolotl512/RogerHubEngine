@@ -30,7 +30,7 @@ namespace RogerHubEngine.Client
         /// <summary>
         /// The percentage of response of the built-in DropOut subsystem during neural network training
         /// </summary>
-        public float DropOutPercent = 8.0f;
+        public byte DropOutPercent = 8;
 
         /// <summary>
         /// The path to the neural network's knowledge base on which it will need to be trained
@@ -43,19 +43,9 @@ namespace RogerHubEngine.Client
         public string roger2 = string.Empty;
 
         /// <summary>
-        /// Number of input neurons
-        /// </summary>
-        public int inputNeuronsCount = 8;
-
-        /// <summary>
         /// Number of middle neurons
         /// </summary>
         public int middleNeuronsCount = 12;
-
-        /// <summary>
-        /// Number of output neurons
-        /// </summary>
-        public int outputNeuronsCount = 8;
 
         /// <summary>
         /// Number of layers in a neural network

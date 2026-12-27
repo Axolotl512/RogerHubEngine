@@ -1,6 +1,6 @@
 ﻿using System.Text.RegularExpressions;
 
-namespace RogerHubEngine.RogerCore.Utils
+namespace RogerHubEngine.Engine.RogerCore.Utils
 {
     /* 
 Yocto Roger ;)
@@ -14,7 +14,7 @@ Internal AIMath lib
     /// <summary>
     /// Internal Math lib for Roger
     /// </summary>
-    public partial class RogerMath()
+    public partial class MathHelper()
     {
         /// <summary>
         /// System Random

@@ -60,8 +60,7 @@ namespace RogerHubEngine.Client.Interfaces
                             output[j] = Convert.ToSingle(splitingSecond[j], CultureInfo.InvariantCulture);
                         length = input.Length + output.Length;
 
-                        param.inputNeuronsCount = input.Length;
-                        param.outputNeuronsCount = output.Length;
+                        newNeuralNetwork.Create(input.Length, output.Length);
                     }
                     catch (Exception)
                     {
@@ -95,22 +94,10 @@ namespace RogerHubEngine.Client.Interfaces
                     }
 
                     Send("done");
-                    Console.Write("Initializing memory for Roger..."); //TODO: переделать этот ужас
-                    newNeuralNetwork.inputNeurons = new float[param.inputNeuronsCount];
-                    newNeuralNetwork.middleNeurons = new float[param.layers - 2, param.middleNeuronsCount];
-                    newNeuralNetwork.outputNeurons = new float[param.outputNeuronsCount];
-                    newNeuralNetwork.inputWeights = new float[param.inputNeuronsCount, param.middleNeuronsCount];
-                    newNeuralNetwork.middleWeights = new float[param.layers - 3][,];
-                    newNeuralNetwork.outputWeights = new float[param.middleNeuronsCount, param.outputNeuronsCount];
-                    newNeuralNetwork.MiddleBias = new float[param.layers - 2, param.middleNeuronsCount];
-                    newNeuralNetwork.OutputBias = new float[param.outputNeuronsCount];
-                    newNeuralNetwork.param = param;
-                    Send("done");
                     Console.Write("Initialization weights...");
-                    Initialization.Init(newNeuralNetwork.inputWeights);
-                    Initialization.CreateMiddleWeights(newNeuralNetwork.middleWeights, param.middleNeuronsCount);
-                    Initialization.Init(newNeuralNetwork.middleWeights);
-                    Initialization.Init(newNeuralNetwork.outputWeights);
+                    Initialization.Init(newNeuralNetwork.InputWeights);
+                    Initialization.Init(newNeuralNetwork.MiddleWeights);
+                    Initialization.Init(newNeuralNetwork.OutputWeights);
                     Send("done");
                     Send("Initialization complete", MessageType.message);
                     Console.Write("Education...");
@@ -160,7 +147,7 @@ namespace RogerHubEngine.Client.Interfaces
                     break;
             }
 
-            Console.WriteLine("Hello! I'm Roger, the neuron network from Emotion!");
+            Console.WriteLine("Successful complete!");
             Thread.Sleep(3000);
             if (newNeuralNetwork.rogerIsCreated)
                 NNManualInterface.StartInterface(newNeuralNetwork, param);

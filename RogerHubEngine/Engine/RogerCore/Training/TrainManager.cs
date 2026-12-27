@@ -27,11 +27,11 @@ namespace RogerHubEngine.Engine.RogerCore.Training
             //Initialization
             method.Initialization();
 
-            float[] input = new float[NN.inputNeurons.Length];
-            float[] output = new float[NN.outputNeurons.Length];
-            float[] target = new float[NN.outputNeurons.Length];
+            float[] input = new float[NN.InputNeurons.Length];
+            float[] output = new float[NN.OutputNeurons.Length];
+            float[] target = new float[NN.OutputNeurons.Length];
 
-            for (int i = 0; i < NN.param.passes; i++)
+            for (int i = 0; i < NN.Parameters.passes; i++)
             {
                 //PreStep
                 method.PreStep();
@@ -39,15 +39,15 @@ namespace RogerHubEngine.Engine.RogerCore.Training
                 for (int scenario = 0; scenario < NN.educationArray.GetLength(0); scenario++)
                 {
                     //preparing new training data
-                    for (int inputNeuron = 0; inputNeuron < NN.inputNeurons.Length; inputNeuron++)
+                    for (int inputNeuron = 0; inputNeuron < NN.InputNeurons.Length; inputNeuron++)
                         input[inputNeuron] = NN.educationArray[scenario, inputNeuron];
 
                     NN.ForwardPropagation(input, NN.DropOutMask);
 
-                    for (int outputNeuron = 0; outputNeuron < NN.outputNeurons.Length; outputNeuron++)
+                    for (int outputNeuron = 0; outputNeuron < NN.OutputNeurons.Length; outputNeuron++)
                     {
-                        target[outputNeuron] = NN.educationArray[scenario, NN.inputNeurons.Length + outputNeuron];
-                        output[outputNeuron] = NN.outputNeurons[outputNeuron];
+                        target[outputNeuron] = NN.educationArray[scenario, NN.InputNeurons.Length + outputNeuron];
+                        output[outputNeuron] = NN.OutputNeurons[outputNeuron];
                     }
 
                     //Education Step

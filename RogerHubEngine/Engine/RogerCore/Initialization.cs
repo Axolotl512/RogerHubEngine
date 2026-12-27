@@ -7,7 +7,7 @@
 */
 
 using RogerHubEngine.Engine.UI;
-using RogerHubEngine.RogerCore.Utils;
+using RogerHubEngine.Engine.RogerCore.Utils;
 using static RogerHubEngine.Engine.UI.CUI;
 
 namespace RogerHubEngine.Engine.RogerCore
@@ -49,7 +49,7 @@ Copyright 2025-2026 Emotion Corp.
 
             for (int i = 0; i < weights.GetLength(0); i++)
                 for (int j = 0; j < weights.GetLength(1); j++)
-                    weights[i, j] = RogerMath.rand.NextSingle() * limit * 2 - limit;
+                    weights[i, j] = MathHelper.rand.NextSingle() * limit * 2 - limit;
         }
 
         /// <summary>
@@ -67,7 +67,7 @@ Copyright 2025-2026 Emotion Corp.
 
                     for (int j = 0; j < weights[i].GetLength(0); j++)
                         for (int k = 0; k < weights[i].GetLength(1); k++)
-                            weights[i][j, k] = RogerMath.rand.NextSingle() * limit * 2 - limit;
+                            weights[i][j, k] = MathHelper.rand.NextSingle() * limit * 2 - limit;
                 }
             }
         }

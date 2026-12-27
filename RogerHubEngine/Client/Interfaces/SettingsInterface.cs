@@ -116,10 +116,10 @@ namespace RogerHubEngine.Client.Interfaces
                     case "5":
                         Console.Clear();
                         Console.WriteLine("*DROPOUT PERCENT PARAMETER*");
-                        Console.Write("FLOAT> Enter new DropOut percent (0–70)... ");
-                        if (int.TryParse(Console.ReadLine(), out int newDrop))
+                        Console.Write("BYTE> Enter new DropOut percent (0–100)... ");
+                        if (byte.TryParse(Console.ReadLine(), out byte newDrop))
                         {
-                            if (newDrop >= 0 && newDrop <= 70)
+                            if (newDrop >= 0 && newDrop <= 100)
                                 param.DropOutPercent = newDrop;
                             else
                                 Send("Value out of range.", MessageType.error);

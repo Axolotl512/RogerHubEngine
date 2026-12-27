@@ -7,10 +7,9 @@
 */
 
 using MemoryPack;
-using System.Text.Json;
 using RogerHubEngine.Client;
 using RogerHubEngine.Engine.UI;
-using RogerHubEngine.RogerCore;
+using System.Text.Json;
 using static RogerHubEngine.Client.EngineVersion;
 using static RogerHubEngine.Engine.UI.CUI;
 
@@ -131,13 +130,13 @@ namespace RogerHubEngine.Engine.RogerCore
         public static void InitNeuralNetwork(NeuralNetwork roger, NeuralNetwork mainClassLink, Parameters paramClassLink)
         {
             // If null - Values by default
-            mainClassLink.inputNeurons = roger?.inputNeurons;
-            mainClassLink.middleNeurons = roger?.middleNeurons;
-            mainClassLink.outputNeurons = roger?.outputNeurons;
+            mainClassLink.InputNeurons = roger?.InputNeurons;
+            mainClassLink.MiddleNeurons = roger?.MiddleNeurons;
+            mainClassLink.OutputNeurons = roger?.OutputNeurons;
 
-            mainClassLink.inputWeights = roger?.inputWeights!;
-            mainClassLink.middleWeights = roger?.middleWeights ?? null; // Can be null and more likely, will be null anyway, i guess
-            mainClassLink.outputWeights = roger?.outputWeights!;
+            mainClassLink.InputWeights = roger?.InputWeights!;
+            mainClassLink.MiddleWeights = roger?.MiddleWeights ?? null; // Can be null and more likely, will be null anyway, i guess
+            mainClassLink.OutputWeights = roger?.OutputWeights!;
 
             // If null - values by default
             //paramClassLink.layers = roger?.Layers ?? 3;
@@ -168,7 +167,7 @@ namespace RogerHubEngine.Engine.RogerCore
         /// Fixing the neural network state
         /// </summary>
         /// <param name="linkToMainClass">link to the main class from which parameters will be obtained.</param>
-        /// <param name="linkToParameters">link to the main class from which parameters will be obtained</param>
+        /// <param name="linkToParametersClass">link to the main class from which parameters will be obtained</param>
         /// <returns></returns>
         public static NeuralNetwork FixTheStateOfNeuralNetwork(NeuralNetwork linkToMainClass, Parameters linkToParametersClass)
         {
@@ -179,13 +178,13 @@ namespace RogerHubEngine.Engine.RogerCore
             {
 
                 // If it's null, then it automatedly set to default value
-                inputNeurons = ltmc?.inputNeurons!,
-                middleNeurons = ltmc?.middleNeurons!,
-                outputNeurons = ltmc?.outputNeurons!,
+                InputNeurons = ltmc?.InputNeurons!,
+                MiddleNeurons = ltmc?.MiddleNeurons!,
+                OutputNeurons = ltmc?.OutputNeurons!,
 
-                inputWeights = ltmc?.inputWeights ?? null,
-                middleWeights = ltmc?.middleWeights ?? null,
-                outputWeights = ltmc?.outputWeights ?? null,
+                InputWeights = ltmc?.InputWeights ?? null,
+                MiddleWeights = ltmc?.MiddleWeights ?? null,
+                OutputWeights = ltmc?.OutputWeights ?? null,
 
                 // And here too
                 //layers = ltp.layers,
