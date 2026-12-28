@@ -9,9 +9,7 @@
 using MemoryPack;
 using RogerHubEngine.Client;
 using RogerHubEngine.Engine.RogerCore.Utils;
-using RogerHubEngine.Engine.UI;
 using System.Diagnostics.CodeAnalysis;
-using static RogerHubEngine.Engine.UI.CUI;
 
 namespace RogerHubEngine.Engine.RogerCore
 {
@@ -200,11 +198,11 @@ namespace RogerHubEngine.Engine.RogerCore
         {
             ObjectDisposedException.ThrowIf(_disposed, this);
 
-            if (InputNeurons != null && InputNeurons.Length == data.Length)
+            if (Initialized && InputNeurons.Length == data.Length)
                 for (int i = 0; i < InputNeurons.Length; i++)
                     InputNeurons[i] = data[i];
             else
-                Send("NeuralNetwork.WriteToNN>The size of the neuron array and the data array do not match, it is impossible to write data", MessageType.error);
+                throw new InvalidDataException("The size of the transmitted values ​​differs from the actual size of the input neurons.");
         }
 
         /// <summary>

@@ -6,9 +6,7 @@
     Copyright 2025-2026 Emotion Corp.
 */
 
-using RogerHubEngine.Engine.UI;
 using RogerHubEngine.Engine.RogerCore.Utils;
-using static RogerHubEngine.Engine.UI.CUI;
 
 namespace RogerHubEngine.Engine.RogerCore
 {

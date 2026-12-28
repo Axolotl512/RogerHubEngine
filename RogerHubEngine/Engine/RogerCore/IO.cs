@@ -8,10 +8,8 @@
 
 using MemoryPack;
 using RogerHubEngine.Client;
-using RogerHubEngine.Engine.UI;
 using System.Text.Json;
 using static RogerHubEngine.Client.EngineVersion;
-using static RogerHubEngine.Engine.UI.CUI;
 
 namespace RogerHubEngine.Engine.RogerCore
 {
@@ -88,7 +86,7 @@ namespace RogerHubEngine.Engine.RogerCore
             }
             catch (JsonException e)
             {
-                Send($"Failed to parse the json data: \n{e}", MessageType.error);
+                //Send($"Failed to parse the json data: \n{e}", MessageType.error); <<<<<<<<<<<<<< IO не должен знать об UI
                 return null;
             }
         }
@@ -238,9 +236,9 @@ namespace RogerHubEngine.Engine.RogerCore
                 param.rms_enabled = roger.AIparams.rms_enabled;
                 param.rms_decay = roger.AIparams.rms_decay;
             }
-            else
-                Send($"Your settings file is intended for a different version! ({roger.Version})", MessageType.error);
-            //TODO: Функцию конвертирования
+            //else
+                //Send($"Your settings file is intended for a different version! ({roger.Version})", MessageType.error); <<<<<<<<<<<<<< IO не должен знать об UI
+                //TODO: Функцию конвертирования
         }
 
         /// <summary>
