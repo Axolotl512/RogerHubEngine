@@ -86,8 +86,7 @@ namespace RogerHubEngine.Engine.RogerCore
             }
             catch (JsonException e)
             {
-                //Send($"Failed to parse the json data: \n{e}", MessageType.error); <<<<<<<<<<<<<< IO не должен знать об UI
-                return null;
+                throw new JsonException($"Failed to parse the json data: \n{e}", e);
             }
         }
 
@@ -145,7 +144,7 @@ namespace RogerHubEngine.Engine.RogerCore
             mainClassLink.OutputWeights = roger?.OutputWeights!;
 
             // If null - values by default
-            //paramClassLink.layers = roger?.Layers ?? 3;
+            paramClassLink.layers = roger.Parameters?.layers?? 3;
 
             mainClassLink.MiddleBias = roger?.MiddleBias;
             mainClassLink.OutputBias = roger?.OutputBias;
@@ -182,6 +181,7 @@ namespace RogerHubEngine.Engine.RogerCore
             var ltp = linkToParametersClass;
             NeuralNetwork nN = new(ltp)
             {
+                Parameters = ltp,
 
                 // If it's null, then it automatedly set to default value
                 InputNeurons = ltmc?.InputNeurons!,
@@ -191,9 +191,6 @@ namespace RogerHubEngine.Engine.RogerCore
                 InputWeights = ltmc?.InputWeights ?? null,
                 MiddleWeights = ltmc?.MiddleWeights ?? null,
                 OutputWeights = ltmc?.OutputWeights ?? null,
-
-                // And here too
-                //layers = ltp.layers,
 
                 OutputBias = ltmc?.OutputBias ?? null,
                 MiddleBias = ltmc?.MiddleBias ?? null
@@ -236,9 +233,8 @@ namespace RogerHubEngine.Engine.RogerCore
                 param.rms_enabled = roger.AIparams.rms_enabled;
                 param.rms_decay = roger.AIparams.rms_decay;
             }
-            //else
-                //Send($"Your settings file is intended for a different version! ({roger.Version})", MessageType.error); <<<<<<<<<<<<<< IO не должен знать об UI
-                //TODO: Функцию конвертирования
+            else
+                throw new InvalidOperationException($"Your settings file is intended for a different version! ({roger.Version})");
         }
 
         /// <summary>
