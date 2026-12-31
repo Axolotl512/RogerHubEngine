@@ -27,7 +27,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Desktop\Clock\StopwatchClock.cs" />
+    <Compile Remove="Engine\Clock\StopwatchClock.cs" />
   </ItemGroup>
 
   <ItemGroup>
@@ -49,7 +49,7 @@
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>
     </None>
-    <None Include="Desktop\Clock\StopwatchClock.cs" />
+    <None Include="Engine\Clock\StopwatchClock.cs" />
   </ItemGroup>
 
   <ItemGroup>
